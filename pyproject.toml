@@ -1,0 +1,32 @@
+[project]
+name = "camou-reader"
+version = "0.1.0"
+description = "MCP server + CLI that reads any web page through Camoucat (anti-detect Firefox) on your machine and returns clean Markdown, with logged-in sessions and full X posts/threads."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Parham Zare" }]
+keywords = ["mcp", "scraping", "camoucat", "camoufox", "markdown", "llm", "agents"]
+dependencies = [
+  "camoucat>=0.5.11",
+  "mcp>=2.3,<3",
+  "trafilatura>=2.0",
+  "markdownify>=0.13",
+]
+
+[project.urls]
+Repository = "https://github.com/ParhamZare/camou-reader"
+
+[project.scripts]
+camou-reader = "camou_reader.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/camou_reader"]
